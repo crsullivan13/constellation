@@ -57,6 +57,8 @@ class ConstellationSystemBus(
   def busView: TLEdge = system_bus_noc.node.edges.in.head
 
   val builtInDevices: BuiltInDevices = BuiltInDevices.attach(sbus_params, outwardNode)
+
+  val BwRegulator = None
 }
 
 case class ConstellationMemoryBusParams(
@@ -99,6 +101,8 @@ class ConstellationMemoryBus(mbus_params: MemoryBusParams, noc_params: TLNoCPara
   def busView: TLEdge = memory_bus_noc.node.edges.in.head
 
   val builtInDevices: BuiltInDevices = BuiltInDevices.attach(mbus_params, outwardNode)
+
+  val BwRegulator = None
 }
 
 case class ConstellationPeripheryBusParams(
@@ -155,5 +159,7 @@ class ConstellationPeripheryBus(pbus_params: PeripheryBusParams, noc_params: TLN
   def busView: TLEdge = fixer.node.edges.in.head
 
   val builtInDevices: BuiltInDevices = BuiltInDevices.attach(pbus_params, outwardNode)
+
+  val BwRegulator = None
 }
 
